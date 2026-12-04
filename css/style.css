@@ -407,7 +407,7 @@ main,
   box-shadow: 0 0 0 1px var(--contour);
 }
 
-.entry summary {
+.entry > summary {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 0.25rem 1rem;
@@ -416,7 +416,7 @@ main,
   cursor: pointer;
 }
 
-.entry summary::-webkit-details-marker {
+.entry > summary::-webkit-details-marker {
   display: none;
 }
 
@@ -485,6 +485,35 @@ main,
   color: var(--pine);
   font-size: 0.8125rem;
   font-weight: 600;
+}
+
+/* Course list inside an education entry */
+.courses {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--contour);
+}
+
+.courses summary {
+  width: fit-content;
+  color: var(--pine);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.courses ul {
+  columns: 2 16rem;
+  column-gap: 2rem;
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--slate);
+  font-size: 0.9375rem;
+}
+
+.courses li {
+  break-inside: avoid;
+  margin-bottom: 0.25rem;
 }
 
 /* Projects */

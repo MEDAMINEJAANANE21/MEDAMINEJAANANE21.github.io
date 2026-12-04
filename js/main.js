@@ -45,6 +45,13 @@ function externalLink(href, text, className) {
   return element('a', { href, class: className, target: '_blank', rel: 'noopener', text });
 }
 
+function courseList(courses, t) {
+  return element('details', { class: 'courses' }, [
+    element('summary', { text: t.courses.replace('{count}', courses.length) }),
+    element('ul', {}, courses.map((course) => element('li', { text: course }))),
+  ]);
+}
+
 function timelineEntry(entry, t) {
   const lang = state.language;
   const summary = element('summary', {}, [
@@ -63,6 +70,7 @@ function timelineEntry(entry, t) {
     element('ul', { class: 'entry__points' }, entry.points[lang].map((point) => element('li', { text: point }))),
     tagList(entry.tags),
   ]);
+  if (entry.courses) body.append(courseList(entry.courses[lang], t));
   return element('details', { class: 'entry', open: '' }, [summary, body]);
 }
 
