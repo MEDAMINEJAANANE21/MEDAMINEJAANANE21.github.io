@@ -1,0 +1,795 @@
+/* Fonts are served from this site: no request to a third-party font service. */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url('../fonts/archivo-wdth.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../fonts/ibm-plex-sans-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('../fonts/ibm-plex-sans-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('../fonts/ibm-plex-sans-600.woff2') format('woff2');
+}
+
+/* Palette taken from an alpine map: glacier paper, slate ink, trail-marker red, pine green. */
+:root {
+  --glacier: #edf1ef;
+  --snow: #f8faf9;
+  --ink: #15262e;
+  --slate: #4e6168;
+  --contour: #c3cfcc;
+  --trail: #c8372d;
+  --trail-dark: #a42a22;
+  --pine: #2f5d50;
+  --pine-tint: #dfe9e5;
+
+  --font-display: 'Archivo', 'Arial Narrow', sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+
+  --rail-width: 4.5rem;
+  --content-width: 60rem;
+  --radius-small: 0.375rem;
+  --radius-large: 0.875rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 2rem;
+}
+
+body {
+  margin: 0;
+  background: var(--glacier);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--pine);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--trail);
+  outline-offset: 3px;
+  border-radius: var(--radius-small);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--snow);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Summit marker: the triangle used for peaks on hiking maps, placed before each section title. */
+.marker {
+  display: inline-block;
+  flex: none;
+  width: 0.62em;
+  height: 0.54em;
+  background: var(--trail);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* Vertical navigation rail */
+.rail {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--rail-width);
+  padding: 1.25rem 0;
+  border-right: 1px solid var(--contour);
+  background: var(--snow);
+}
+
+.rail__logo svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  fill: var(--ink);
+}
+
+.rail__logo .rail__logo-snow {
+  fill: var(--snow);
+}
+
+.rail__links {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin: 0 auto auto;
+  padding: 2.5rem 0 0;
+  list-style: none;
+}
+
+.rail__links a {
+  display: block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: var(--slate);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.rail__links a:hover {
+  color: var(--trail);
+}
+
+.rail__lang {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.375rem;
+  border: 1px solid var(--contour);
+  border-radius: var(--radius-small);
+  background: none;
+  color: var(--slate);
+  font: 600 0.8125rem var(--font-body);
+  cursor: pointer;
+}
+
+.rail__lang span {
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+}
+
+.rail__lang .is-active {
+  background: var(--ink);
+  color: var(--snow);
+}
+
+main,
+.footer {
+  margin-left: var(--rail-width);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: 4rem clamp(1.5rem, 6vw, 6rem);
+  border-bottom: 1px solid var(--contour);
+}
+
+.hero__contours {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--contour);
+  stroke-width: 1.25;
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  max-width: 68rem;
+}
+
+.hero__name {
+  margin: 0 0 2rem;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+}
+
+.hero__first,
+.hero__last {
+  display: block;
+}
+
+.hero__first {
+  font-size: clamp(3rem, 10.5vw, 9.5rem);
+}
+
+/* The family name sits on the map as an outline: same scale, lighter presence. */
+.hero__last {
+  font-size: clamp(3rem, 10.5vw, 9.5rem);
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+.hero__tagline {
+  max-width: 38rem;
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.5;
+}
+
+.hero__status {
+  display: flex;
+  max-width: 40rem;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0 0 2.25rem;
+  color: var(--slate);
+  font-weight: 500;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--ink);
+  color: var(--snow);
+}
+
+.button--primary {
+  border-color: var(--trail);
+  background: var(--trail);
+  color: #fff;
+}
+
+.button--primary:hover {
+  border-color: var(--trail-dark);
+  background: var(--trail-dark);
+  color: #fff;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-small);
+  color: var(--ink);
+}
+
+.icon-button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+.icon-button:hover {
+  background: var(--ink);
+  color: var(--snow);
+}
+
+/* Sections */
+.section {
+  max-width: calc(var(--content-width) + 2 * clamp(1.5rem, 6vw, 6rem));
+  margin: 0 auto;
+  padding: 6rem clamp(1.5rem, 6vw, 6rem);
+}
+
+.section--narrow {
+  max-width: calc(44rem + 2 * clamp(1.5rem, 6vw, 6rem));
+}
+
+.section__title {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0 0 2.5rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.section__subtitle {
+  margin: 3rem 0 1.25rem;
+  color: var(--slate);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.section__title + .section__subtitle,
+.section__title + [data-work-block] > .section__subtitle {
+  margin-top: 0;
+}
+
+/* Experience timeline: entries hang from a dashed path, like waypoints on a route. */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding-left: 1.75rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.375rem;
+  border-left: 2px dashed var(--contour);
+}
+
+.entry {
+  position: relative;
+  border: 1px solid var(--contour);
+  border-radius: var(--radius-large);
+  background: var(--snow);
+}
+
+.entry::before {
+  content: '';
+  position: absolute;
+  top: 1.65rem;
+  left: -1.75rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 3px solid var(--glacier);
+  border-radius: 50%;
+  background: var(--trail);
+  box-shadow: 0 0 0 1px var(--contour);
+}
+
+.entry summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  padding: 1.25rem 1.5rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.entry summary::-webkit-details-marker {
+  display: none;
+}
+
+.entry__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.entry__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  grid-column: 1;
+  color: var(--slate);
+  font-size: 0.9375rem;
+}
+
+.entry__place {
+  font-weight: 500;
+}
+
+.entry__toggle {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-right: 2px solid var(--slate);
+  border-bottom: 2px solid var(--slate);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.entry[open] .entry__toggle {
+  transform: rotate(-135deg);
+}
+
+.entry__body {
+  padding: 0 1.5rem 1.5rem;
+}
+
+.entry__points {
+  margin: 0 0 1.25rem;
+  padding-left: 1.25rem;
+  color: var(--slate);
+}
+
+.entry__points li + li {
+  margin-top: 0.25rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--pine-tint);
+  color: var(--pine);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* Projects */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.toolbar__search {
+  position: relative;
+  flex: 1 1 18rem;
+}
+
+.toolbar__search svg {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: var(--slate);
+  stroke-width: 2;
+  transform: translateY(-50%);
+}
+
+.toolbar input,
+.toolbar select {
+  width: 100%;
+  min-height: 3rem;
+  border: 1px solid var(--contour);
+  border-radius: var(--radius-small);
+  background: var(--snow);
+  color: var(--ink);
+  font: inherit;
+}
+
+.toolbar input {
+  padding: 0.5rem 1rem 0.5rem 2.75rem;
+}
+
+.toolbar__category {
+  flex: 0 1 14rem;
+}
+
+.toolbar select {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.note {
+  margin: 0 0 2rem;
+  color: var(--slate);
+  font-size: 0.9375rem;
+}
+
+.projects {
+  display: grid;
+  gap: 2rem;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--contour);
+  border-radius: var(--radius-large);
+  background: var(--snow);
+}
+
+.project__image {
+  width: 100%;
+  height: 100%;
+  min-height: 16rem;
+  object-fit: cover;
+  object-position: top left;
+  border-right: 1px solid var(--contour);
+}
+
+.project__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.project__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.project__description {
+  margin: 0;
+  color: var(--slate);
+}
+
+.project__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.empty {
+  padding: 2rem;
+  border: 1px dashed var(--contour);
+  border-radius: var(--radius-large);
+  color: var(--slate);
+  text-align: center;
+}
+
+/* About */
+.about p {
+  margin: 0 0 1.25rem;
+  color: var(--slate);
+}
+
+.about h3 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.about ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--slate);
+}
+
+.about li + li {
+  margin-top: 0.25rem;
+}
+
+.about strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.contact {
+  margin: 2.5rem 0 0;
+  padding: 1.5rem 0 0;
+  border-top: 1px solid var(--contour);
+  list-style: none;
+  font-weight: 500;
+}
+
+.contact li + li {
+  margin-top: 0.375rem;
+}
+
+/* Footer and legal notice */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  padding: 2.5rem 1.5rem;
+  border-top: 1px solid var(--contour);
+  color: var(--slate);
+  font-size: 0.9375rem;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.legal {
+  width: min(40rem, calc(100% - 2rem));
+  max-height: 85vh;
+  padding: 2rem;
+  border: 1px solid var(--contour);
+  border-radius: var(--radius-large);
+  background: var(--snow);
+  color: var(--ink);
+}
+
+.legal::backdrop {
+  background: rgb(21 38 46 / 0.55);
+}
+
+.legal__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.legal h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-size: 1.75rem;
+}
+
+.legal h3 {
+  margin: 1.5rem 0 0.25rem;
+  font-size: 1rem;
+}
+
+.legal p {
+  margin: 0;
+  color: var(--slate);
+}
+
+/* Small screens: the rail becomes a top bar. */
+@media (max-width: 48rem) {
+  .rail {
+    inset: 0 0 auto;
+    flex-direction: row;
+    width: auto;
+    height: 3.75rem;
+    padding: 0 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--contour);
+  }
+
+  .rail__links {
+    flex-direction: row;
+    gap: 1.25rem;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .rail__links a {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .rail__lang {
+    flex-direction: row;
+  }
+
+  main,
+  .footer {
+    margin-left: 0;
+  }
+
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
+  .hero {
+    min-height: 90svh;
+    padding-top: 6rem;
+  }
+
+  .hero__last {
+    -webkit-text-stroke-width: 1.5px;
+  }
+
+  .section {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .project {
+    grid-template-columns: 1fr;
+  }
+
+  .project__image {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    border-right: 0;
+    border-bottom: 1px solid var(--contour);
+  }
+
+  .project__body {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .rail__logo {
+    display: none;
+  }
+
+  .rail__links {
+    margin-left: 0;
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .entry__toggle {
+    transition: none;
+  }
+}

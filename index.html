@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mohamed Amine Jaanane — Développeur web et backend</title>
+  <meta name="description" content="Portfolio de Mohamed Amine Jaanane, étudiant en M1 MIAGE à Grenoble : projets web et backend en ligne, expérience et contact.">
+  <meta property="og:title" content="Mohamed Amine Jaanane — Développeur web et backend">
+  <meta property="og:description" content="Étudiant en M1 MIAGE à Grenoble. Projets en ligne : CyberCommandes, Wydad AC, M3alem.ma, Cabinet Infirmier.">
+  <meta property="og:image" content="https://medaminejaanane21.github.io/img/cybercommandes.webp">
+  <meta property="og:url" content="https://medaminejaanane21.github.io/">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <nav class="rail" aria-label="Navigation principale">
+    <a class="rail__logo" href="#top" aria-label="Haut de page">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 12 9l5 9 3-5 9 13Z"/><path class="rail__logo-snow" d="m12 9 2.6 4.7-2.6-1.4-2.4 1.4Z"/></svg>
+    </a>
+    <ul class="rail__links">
+      <li><a href="#experience" data-i18n="navExperience">Expérience</a></li>
+      <li><a href="#work" data-i18n="navWork">Projets</a></li>
+      <li><a href="#about" data-i18n="navAbout">À propos</a></li>
+    </ul>
+    <button class="rail__lang" type="button" data-lang-toggle aria-label="Passer le site en anglais">
+      <span data-lang-option="fr">FR</span><span data-lang-option="en">EN</span>
+    </button>
+  </nav>
+
+  <main id="main">
+    <header class="hero" id="top">
+      <svg class="hero__contours" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="currentColor">
+          <path d="M760 360c90-120 260-150 330-70s20 230-110 270-310-80-220-200Z"/>
+          <path d="M700 370c110-170 340-200 420-90s20 300-160 340-380-90-260-250Z"/>
+          <path d="M640 380c130-220 420-250 520-110s20 370-210 410-450-100-310-300Z"/>
+          <path d="M580 390c150-270 500-300 620-130s20 440-260 480-520-110-360-350Z"/>
+          <path d="M520 400c170-320 580-350 720-150s20 510-310 550-590-120-410-400Z"/>
+          <path d="M460 410c190-370 660-400 820-170s20 580-360 620-660-130-460-450Z"/>
+          <path d="M120 120c80-40 170-20 190 40s-40 110-120 110-140-110-70-150Z"/>
+          <path d="M80 110c110-70 250-40 270 50s-70 160-180 150-200-140-90-200Z"/>
+        </g>
+      </svg>
+      <div class="hero__inner">
+        <h1 class="hero__name">
+          <span class="hero__first">Mohamed Amine</span>
+          <span class="hero__last">Jaanane</span>
+        </h1>
+        <p class="hero__tagline" data-i18n="tagline"></p>
+        <p class="hero__status"><span class="marker" aria-hidden="true"></span><span><span data-i18n="status"></span> <a href="cv/Calendrier_alternance_MIAGE_2026-2028.pdf" target="_blank" rel="noopener" data-i18n="calendar"></a></span></p>
+        <div class="hero__actions">
+          <a class="button button--primary" data-cv-link download data-i18n="downloadCv" hidden>Télécharger mon CV</a>
+          <a class="button button--primary" data-contact-link data-i18n="contactMe" href="#about">Me contacter</a>
+          <a class="icon-button" data-github-link aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </a>
+          <a class="icon-button" data-linkedin-link aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <h2 class="section__title" id="experience-title"><span class="marker" aria-hidden="true"></span><span data-i18n="experienceTitle">Expérience</span></h2>
+      <div data-work-block hidden>
+        <h3 class="section__subtitle" data-i18n="workSubtitle"></h3>
+        <div class="timeline" data-experience-list></div>
+      </div>
+      <h3 class="section__subtitle" data-i18n="educationSubtitle"></h3>
+      <div class="timeline" data-education-list></div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <h2 class="section__title" id="work-title"><span class="marker" aria-hidden="true"></span><span data-i18n="workTitle">Projets</span></h2>
+      <div class="toolbar">
+        <label class="toolbar__search">
+          <span class="visually-hidden" data-i18n="searchLabel"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input type="search" data-project-search autocomplete="off">
+        </label>
+        <label class="toolbar__category">
+          <span class="visually-hidden" data-i18n="categoryLabel"></span>
+          <select data-project-category></select>
+        </label>
+      </div>
+      <p class="note" data-i18n="demoNote"></p>
+      <div class="projects" data-project-list></div>
+      <p class="empty" data-project-empty hidden data-i18n="noProject"></p>
+    </section>
+
+    <section class="section section--narrow" id="about" aria-labelledby="about-title">
+      <h2 class="section__title" id="about-title"><span class="marker" aria-hidden="true"></span><span data-i18n="aboutTitle">À propos</span></h2>
+      <div class="about" data-about></div>
+      <ul class="contact">
+        <li data-location></li>
+        <li data-email-item hidden><a data-email-link></a></li>
+        <li data-cv-item hidden><a data-cv-link download data-i18n="cvLink"></a></li>
+        <li><a href="cv/Calendrier_alternance_MIAGE_2026-2028.pdf" target="_blank" rel="noopener" data-i18n="calendar"></a></li>
+        <li><a data-github-link>GitHub</a> / <a data-linkedin-link>LinkedIn</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span data-year></span> Mohamed Amine Jaanane. <span data-i18n="rights"></span></p>
+    <button class="link-button" type="button" data-legal-open data-i18n="legal">Mentions légales</button>
+  </footer>
+
+  <dialog class="legal" data-legal>
+    <div class="legal__head">
+      <h2 data-i18n="legal"></h2>
+      <button class="link-button" type="button" data-legal-close data-i18n="close"></button>
+    </div>
+    <div data-legal-body></div>
+  </dialog>
+</body>
+</html>
