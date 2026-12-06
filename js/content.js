@@ -195,6 +195,7 @@ export const CATEGORIES = [
   { id: 'all', label: { fr: 'Tous', en: 'All' } },
   { id: 'fullstack', label: { fr: 'Applications web', en: 'Web apps' } },
   { id: 'data', label: { fr: 'Données', en: 'Data' } },
+  { id: 'game', label: { fr: 'Jeux', en: 'Games' } },
 ];
 
 export const PROJECTS = [
@@ -245,6 +246,18 @@ export const PROJECTS = [
     tags: ['XML', 'XSD', 'XSLT', 'GitHub Actions'],
     demo: 'https://medaminejaanane21.github.io/CabinetInfirmier/',
     code: 'https://github.com/MEDAMINEJAANANE21/CabinetInfirmier',
+  },
+  {
+    name: 'Memory Game',
+    category: 'game',
+    image: 'img/memory-game.webp',
+    description: {
+      fr: "Jeu web : un couloir de 20 salles à ouvrir en 10 coups pour retrouver sa mémoire, avec 5 mini-jeux de combat. La partie se sauvegarde en XML, validée par un XSD et résumée par un rapport XSLT.",
+      en: 'Web game: open the doors of a 20-room corridor in 10 moves to regain your memory, with 5 battle mini-games. Saves are written as XML, checked with XSD and summarised by an XSLT report.',
+    },
+    tags: ['JavaScript', 'XML', 'XSD', 'XSLT'],
+    demo: 'https://medaminejaanane21.github.io/memory-game/',
+    code: 'https://github.com/MEDAMINEJAANANE21/memory-game',
   },
 ];
 
